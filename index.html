@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2a140d">
+  <meta name="description" content="Mahjong Criollo: a vintage Argentine bodegón take on classic Mahjong Solitaire, with 18 iconic sabores and four progressive levels.">
+  <title>Mahjong Criollo — Bodegón Solitaire</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23772334'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23e8b957'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="masthead">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="30" fill="#772334" stroke="#3a1d15" stroke-width="1.8"/>
+            <circle cx="32" cy="32" r="27" fill="none" stroke="#e2ae4d" stroke-width="1.3" stroke-dasharray="2 3.4"/>
+            <g fill="#e6b552" stroke="#3a1d15" stroke-width="1.2" stroke-linejoin="round">
+              <path d="M32 8.5 l2.8 6.4 h-5.6 z"/>
+              <path d="M32 8.5 l2.8 6.4 h-5.6 z" transform="rotate(45 32 32)"/>
+              <path d="M32 8.5 l2.8 6.4 h-5.6 z" transform="rotate(90 32 32)"/>
+              <path d="M32 8.5 l2.8 6.4 h-5.6 z" transform="rotate(135 32 32)"/>
+              <path d="M32 8.5 l2.8 6.4 h-5.6 z" transform="rotate(180 32 32)"/>
+              <path d="M32 8.5 l2.8 6.4 h-5.6 z" transform="rotate(225 32 32)"/>
+              <path d="M32 8.5 l2.8 6.4 h-5.6 z" transform="rotate(270 32 32)"/>
+              <path d="M32 8.5 l2.8 6.4 h-5.6 z" transform="rotate(315 32 32)"/>
+            </g>
+            <circle cx="32" cy="32" r="11.5" fill="#e8b957" stroke="#3a1d15" stroke-width="1.6"/>
+            <path d="M26.6 30.3 q2.2-2.2 4.4 0 M35 30.3 q2.2-2.2 4.4 0 M27.4 35.3 q4.6 3.7 9.2 0" fill="none" stroke="#4a2518" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">Bodegón Solitaire · Buenos Aires</p>
+          <h1>Mahjong <em>Criollo</em></h1>
+          <p class="tagline">18 sabores. Una mesa. De a pares.</p>
+        </div>
+      </div>
+      <div class="stats" role="group" aria-label="Game status">
+        <div class="stat">
+          <span class="stat-label">Level</span>
+          <strong id="levelValue">1 <small>/ 4</small></strong>
+          <span class="stat-note" id="levelName">La Picada</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Remaining Tiles</span>
+          <strong id="remainingValue">16</strong>
+          <span class="stat-note" id="pairsNote">8 pairs left</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Timer</span>
+          <strong id="timerValue">00:00</strong>
+          <span class="stat-note" id="timerNote">en juego</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Game controls">
+      <button type="button" class="btn" id="hintBtn" title="Highlight a matchable pair (H)" aria-keyshortcuts="H">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.5 1 2.4h6c0-.9.3-1.8 1-2.4A6.5 6.5 0 0 0 12 3Z"/><path d="M9.5 20h5M10.8 22.5h2.4"/></svg>
+        <span>Hint</span>
+      </button>
+      <button type="button" class="btn" id="undoBtn" title="Undo the last pair (U)" aria-keyshortcuts="U" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+        <span>Undo</span>
+      </button>
+      <button type="button" class="btn" id="shuffleBtn" title="Shuffle the remaining tiles (S)" aria-keyshortcuts="S">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3"/><path d="M3 17h3c1.5 0 2.7-.9 3.8-2.2M14.2 9.2C15.3 7.9 16.5 7 18 7h3"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/></svg>
+        <span>Shuffle</span>
+      </button>
+      <button type="button" class="btn" id="restartBtn" title="Restart this level (R)" aria-keyshortcuts="R">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+        <span>Restart</span>
+      </button>
+    </section>
+
+    <main class="table-area">
+      <div class="board-stage" id="boardStage">
+        <div id="board" class="board" role="group" aria-label="Mahjong Criollo tile board"></div>
+      </div>
+      <p class="caption" id="caption" aria-live="polite">Match identical free tiles. A tile is free when nothing rests on it and its left or right side is open.</p>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText" tabindex="-1">
+      <div class="modal-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+      <p class="modal-kicker" id="modalKicker"></p>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-text" id="modalText"></p>
+      <div class="modal-stats" id="modalStats"></div>
+      <div class="modal-actions" id="modalActions"></div>
+      <p class="modal-foot">Mahjong Criollo · Bodegón de a pares</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="tiles.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
